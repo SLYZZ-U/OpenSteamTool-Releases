@@ -23,7 +23,7 @@
 - **Unlock games and DLC** — add any AppID with `addappid`, all DLC included.
 - **Multi-source Lua resolver** — ManiLuaHub, SteamTools, SteamLua, SteamToolsApp, Direct API and the bsinwhg archive, with automatic fallback.
 - **Live Lua preview** — read the full Lua file in the Hub, with scroll arrows and mouse wheel.
-- **Real game sizes** — exact base sizes computed from manifests and appinfo (e.g. MWIII: 62.5 GiB instead of 12.7 GiB).
+- **Real game sizes** — base sizes computed from the real manifests only, never from appinfo estimates (e.g. MWIII: 62.5 GiB instead of 12.7 GiB, HITMAN: 76.83 GB instead of 84 MB).
 - **Cloud saves** — built-in Steam Cloud sync for Lua games. Saves live in `<Steam>/OpenSteamToolCloud`, no OneDrive, no limits. Old versions are kept in `_backup`.
 - **Manifest providers** — `manifestdex` (default), `wudrm`, `steamrun`, `opensteamtool`, with automatic failover.
 - **Hot reload** — add, edit or delete a `.lua` file and it reloads instantly.
@@ -132,9 +132,9 @@ From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/relea
 
 | File | Size (bytes) | SHA-256 |
 |---|---|---|
-| `OpenSteamTool-Setup.exe` | 1935360 | `67aaa45e772645f8eca5c6d44d00d919e2fdabf22ab489245bb3db5e29a02d9c` |
-| `OpenSteamTool.dll` | 2198016 | `dc8f1dabad81cbab6bb2169f780b99d22822cc69d1bf9539fd5e9f6817c1d0d3` |
-| `OpenSteamToolHub.exe` | 1485312 | `62e2b241b6770d113d9ef64b1ddbf9a00edadc84f57494b8e2a99c332c6315ca` |
+| `OpenSteamTool-Setup.exe` | 1935360 | `013eefa68331f4567c52886aa8c2466ebe64ff777e88b7d98bb65ff1c8af990f` |
+| `OpenSteamTool.dll` | 2196992 | `4f13b06ae0dca36bde71b633d69beb75b2e22f737bf5a7d5dd5c7231374d2699` |
+| `OpenSteamToolHub.exe` | 1487872 | `5041cdab8edea191950fc03474375f7bdab974633468dede5643e6be73021ff3` |
 | `dwmapi.dll` | 141824 | `3bad880296c82467929f8826c6dbade32dcf48b773691ea1311c45dc16c43c4f` |
 | `xinput1_4.dll` | 125952 | `40977c0570f52fb9e8f001dccac7829384ab43300070a222ea989d22c72d0900` |
 | `OpenSteamTool-Promo.mp4` | 7034346 | `5e7fc660217acb7c6ee95eaab9f2d560f661d579eef596b47f1bf10ae9abc4a1` |
@@ -158,7 +158,7 @@ Run the installer again. Your personal files (`opensteamtool.toml`, Lua files, s
 Close Steam, delete the three copied DLLs (`OpenSteamTool.dll`, `dwmapi.dll`, `xinput1_4.dll`) from the Steam folder, start Steam again. Then report the problem.
 
 **A game shows a wrong size.**
-The Hub computes the real base game size from Steam appinfo and the manifests (cache `opensteamtool/real_sizes.tsv`). Call of Duty: Modern Warfare III (3595270) shows 62.5 GiB. You can also ask for a size refresh from the Hub.
+Sizes come only from the real manifests (uncompressed chunks), never from appinfo estimates. Call of Duty: Modern Warfare III (3595270) shows 62.5 GiB and HITMAN World of Assassination (1659040) shows 76.83 GB. The Hub can refresh the real base size (cache `opensteamtool/real_sizes_exact.tsv`).
 
 **Is my configuration overwritten on update?**
 No. `opensteamtool.toml`, your Lua files and the size cache are kept.
