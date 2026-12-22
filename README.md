@@ -42,8 +42,8 @@ From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/relea
 
 | File | Size (bytes) | SHA-256 |
 |---|---|---|
-| `OpenSteamTool-Setup.exe` | 1866240 | `c97ae1954b3b2fcae286da7397cf191e6b27434fa8acd3316a1fddefdab9d1ca` |
-| `OpenSteamTool.dll` | 2181632 | `9e703d23154c16531cd834ec6e605f6901ea946c078d04c32249f9cd27798baf` |
+| `OpenSteamTool-Setup.exe` | 1866240 | `71d1cb5dd8ef2a91f5f982de7022d544bd353e0a4681eca9c269e0666533c04f` |
+| `OpenSteamTool.dll` | 2181632 | `e28892a1eef82db0f4f7f9c89a3c92ef2d25e86e4ce2b4fd6015958296272fb1` |
 | `dwmapi.dll` | 141824 | `3bad880296c82467929f8826c6dbade32dcf48b773691ea1311c45dc16c43c4f` |
 | `xinput1_4.dll` | 125952 | `40977c0570f52fb9e8f001dccac7829384ab43300070a222ea989d22c72d0900` |
 
