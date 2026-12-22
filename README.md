@@ -1,15 +1,46 @@
+<div align="center">
+
+<img src="docs/screenshots/promo-cover.png" width="640" alt="OpenSteamTool">
+
 # OpenSteamTool
 
-Ready-to-use Windows binaries. Source code is not published here.
+**Steam, unlocked.** A clean Windows tool for Steam: Lua library, real game sizes, cloud saves and a native Hub.
 
-## Files
+[![Download](https://img.shields.io/badge/Download-v1.0.2-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/latest)
+[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4?logo=windows&logoColor=white)](#requirements)
+[![Closed source](https://img.shields.io/badge/Source-Closed-6b7280)](#)
 
-| File | Purpose |
+[![Watch the promo video](docs/screenshots/promo-cover.png)](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/download/v1.0.2/OpenSteamTool-Promo.mp4)
+
+▶ **[Watch the 30-second promo](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/download/v1.0.2/OpenSteamTool-Promo.mp4)**
+
+</div>
+
+---
+
+## Features
+
+- **Unlock games and DLC** — add any AppID with `addappid`, all DLC included.
+- **Multi-source Lua resolver** — ManiLuaHub, SteamTools, SteamLua, SteamToolsApp, Direct API and the bsinwhg archive, with automatic fallback.
+- **Live Lua preview** — read the full Lua file in the Hub, with scroll arrows and mouse wheel.
+- **Real game sizes** — exact base sizes computed from manifests and appinfo (e.g. MWIII: 62.5 GiB instead of 12.7 GiB).
+- **Cloud saves** — built-in Steam Cloud sync for Lua games. Saves live in `<Steam>/OpenSteamToolCloud`, no OneDrive, no limits. Old versions are kept in `_backup`.
+- **Manifest providers** — `manifestdex` (default), `wudrm`, `steamrun`, `opensteamtool`, with automatic failover.
+- **Hot reload** — add, edit or delete a `.lua` file and it reloads instantly.
+- **Tickets** — `setAppTicket` / `setETicket` for Denuvo, forged ticket fallback for SteamStub.
+- **Stats and achievements** — `setStat`, stats API, or preset SteamID.
+- **Workshop** — depot keys and manifest codes for unlocked games.
+- **Family Sharing and Remote Play** — works when every member runs OpenSteamTool.
+- **Online Fix** — `-onlinefix` launch option for 480-based lobby games.
+- **Optional injection** — `[inject]` in config for x64/x86 game libraries.
+
+## Screenshots
+
+| Library | Game page |
 |---|---|
-| `OpenSteamTool-Setup.exe` | Installer (recommended). Finds Steam, copies the DLLs and the game files. |
-| `OpenSteamTool.dll` | Main DLL (copy it to the Steam folder for a manual install). |
-| `dwmapi.dll` | Support DLL, goes with `OpenSteamTool.dll`. |
-| `xinput1_4.dll` | Support DLL, goes with `OpenSteamTool.dll`. |
+| ![Library](docs/screenshots/hub-library.png) | ![Game page](docs/screenshots/hub-game-page.png) |
+
+![Dashboard](docs/screenshots/hub-dashboard.png)
 
 ## Requirements
 
@@ -19,22 +50,81 @@ Ready-to-use Windows binaries. Source code is not published here.
 
 ## Install
 
+### Installer (recommended)
+
+Download **[OpenSteamTool-Setup.exe](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/latest)** and run it. It asks for administrator rights (UAC), finds your Steam folder, asks you to close Steam, then installs:
+
+- `OpenSteamTool.dll`, `dwmapi.dll`, `xinput1_4.dll` in the Steam root
+- `OpenSteamToolHub.exe` (optional)
+- `opensteamtool.toml` from the example (existing config is kept)
+- `opensteamtool/pattern/...` and `opensteamtool/ipc/...` offset caches
+
+Silent mode: `OpenSteamTool-Setup.exe /S [/NOHUB] /DIR="C:\Program Files (x86)\Steam"` (Steam must be closed).
+
+### Manual
+
 1. Close Steam.
-2. Run `OpenSteamTool-Setup.exe` and click Install.
-3. Start Steam again.
+2. Copy `OpenSteamTool.dll`, `dwmapi.dll` and `xinput1_4.dll` to the Steam root folder (next to `steam.exe`).
+3. Start Steam. Put your Lua files in `<Steam>/config/lua`, or open the Hub and install a game.
 
-Manual install: copy the three DLLs (`OpenSteamTool.dll`, `dwmapi.dll`, `xinput1_4.dll`) into the Steam install folder (the one with `steam.exe`).
+## Hub
 
-## Update
+Open `OpenSteamToolHub.exe` from the Steam folder. The Hub is a native Windows app (Direct2D) with:
 
-Run the installer again. Your personal files (`opensteamtool.toml`, Lua files, size cache) are kept.
+- **Dashboard** — Steam status, Lua count, sources, quick actions.
+- **Library** — installed Lua files, game pages, uninstall, open folder.
+- **Install a game** — search by name or AppID, pick a source, preview the Lua, test and install.
+- **Sources & archives** — source health, archive cache, real-size data.
+- **Lua folder / Refresh / Archive cache** — tools in the sidebar.
 
-## Uninstall
+The Hub also serves a local web UI on `http://127.0.0.1:27311`.
 
-1. Close Steam.
-2. Delete `OpenSteamTool.dll`, `dwmapi.dll` and `xinput1_4.dll` from the Steam install folder.
-3. Optionally delete the `opensteamtool` folder in the Steam directory (logs, Lua config, size cache).
-4. Start Steam again. Steam works normally without these files.
+## Lua example
+
+```lua
+addappid(1361510)                                  -- unlock game
+addappid(1361511, 0, "<64-hex depot key>")         -- depot with key
+addtoken(1361510, "2764735786934684318")           -- access token
+setManifestid(1361511, "5656605350306673283")      -- pin manifest
+setAppTicket(1361510, "0100000000000000...")       -- Denuvo app ticket
+setETicket(1361510, "0100000000000000...")         -- Denuvo eticket
+setStat(1361510, "76561198028121353")              -- achievement SteamID
+addworkshop(1361510, "<64-hex workshop key>")      -- workshop depot
+```
+
+Function names are case-insensitive. Manifest codes can also come from Lua via `fetch_manifest_code(gid)` or `fetch_manifest_code_ex(app_id, depot_id, gid)`, with the `http_get` / `http_post` helpers.
+
+## Configuration
+
+Copy `opensteamtool.example.toml` to `<Steam>/opensteamtool.toml` (next to `steam.exe`). Without it, defaults are used. The file is hot-reloaded.
+
+```toml
+[manifest]
+url = "manifestdex"      # manifestdex | wudrm | steamrun | opensteamtool
+failover = true
+
+[stats]
+enable_api = true
+
+[lua]
+paths = []               # extra Lua folders
+
+[inject]
+enabled = false
+# library_x64 = "OpenSteamTool.GameHook.x64.dll"
+# library_x86 = "OpenSteamTool.GameHook.x86.dll"
+
+[cloud]
+enabled = true
+# sync_dir = "D:/OpenSteamToolCloud"
+
+[remote]
+# url_template = "https://your.server/{channel}/{component}/{sha256}.toml"
+```
+
+## Steam compatibility
+
+Steam updates are supported automatically. On each launch the tool checks the installed Steam DLLs, downloads the matching offset pack when needed and falls back to its local cache. No manual action is required after a Steam update in most cases.
 
 ## Downloads and checksums (v1.0.2)
 
@@ -42,30 +132,39 @@ From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/relea
 
 | File | Size (bytes) | SHA-256 |
 |---|---|---|
-| `OpenSteamTool-Setup.exe` | 1866240 | `71d1cb5dd8ef2a91f5f982de7022d544bd353e0a4681eca9c269e0666533c04f` |
-| `OpenSteamTool.dll` | 2181632 | `e28892a1eef82db0f4f7f9c89a3c92ef2d25e86e4ce2b4fd6015958296272fb1` |
+| `OpenSteamTool-Setup.exe` | 1935360 | `67aaa45e772645f8eca5c6d44d00d919e2fdabf22ab489245bb3db5e29a02d9c` |
+| `OpenSteamTool.dll` | 2198016 | `dc8f1dabad81cbab6bb2169f780b99d22822cc69d1bf9539fd5e9f6817c1d0d3` |
+| `OpenSteamToolHub.exe` | 1485312 | `62e2b241b6770d113d9ef64b1ddbf9a00edadc84f57494b8e2a99c332c6315ca` |
 | `dwmapi.dll` | 141824 | `3bad880296c82467929f8826c6dbade32dcf48b773691ea1311c45dc16c43c4f` |
 | `xinput1_4.dll` | 125952 | `40977c0570f52fb9e8f001dccac7829384ab43300070a222ea989d22c72d0900` |
+| `OpenSteamTool-Promo.mp4` | 7034346 | `5e7fc660217acb7c6ee95eaab9f2d560f661d579eef596b47f1bf10ae9abc4a1` |
 
 Check a file in PowerShell: `Get-FileHash .\OpenSteamTool.dll -Algorithm SHA256`.
 
-## Screenshots
+## Update
 
-Screenshots are stored in the source repository under `docs/screenshots/` and are not mirrored here yet.
+Run the installer again. Your personal files (`opensteamtool.toml`, Lua files, size cache, cloud saves) are kept.
+
+## Uninstall
+
+1. Close Steam.
+2. Delete `OpenSteamToolHub.exe`, `OpenSteamTool.dll`, `dwmapi.dll` and `xinput1_4.dll` from the Steam install folder.
+3. Optionally delete the `opensteamtool` folder and `OpenSteamToolCloud` in the Steam directory (config, cache, saves).
+4. Start Steam again. Steam works normally without these files.
 
 ## FAQ
 
 **Steam does not start after install.**
-Close Steam, delete the three copied DLLs from the Steam folder, start Steam again. Then report the problem.
+Close Steam, delete the three copied DLLs (`OpenSteamTool.dll`, `dwmapi.dll`, `xinput1_4.dll`) from the Steam folder, start Steam again. Then report the problem.
 
 **A game shows a wrong size.**
-v1.0.1 adds the real base game size: the Hub computes it (`GET /api/real-size?app=<id>`, cache `opensteamtool/real_sizes.tsv`) and the DLL uses it when the Lua only pins a subset of depots. Call of Duty: Modern Warfare III (3595270) shows 62.5 GiB. You can also ask for a size refresh from the Hub.
+The Hub computes the real base game size from Steam appinfo and the manifests (cache `opensteamtool/real_sizes.tsv`). Call of Duty: Modern Warfare III (3595270) shows 62.5 GiB. You can also ask for a size refresh from the Hub.
 
 **Is my configuration overwritten on update?**
 No. `opensteamtool.toml`, your Lua files and the size cache are kept.
 
 **Does it work without internet?**
-The DLL loads, but exact sizes and manifests need network access.
+The DLL loads, but exact sizes, manifests and source checks need network access.
 
 **Windows Defender or SmartScreen shows a warning.**
 The binaries are not code-signed. Compare the SHA-256 hashes above before running.
@@ -74,4 +173,5 @@ The binaries are not code-signed. Compare the SHA-256 hashes above before runnin
 
 - Game sizes shown in Steam come from the real manifests when available.
 - If something breaks, delete the copied DLLs and run the installer again.
+- This software is distributed as ready-to-use binaries only; the source code is not published.
 - See [SECURITY.md](SECURITY.md) for vulnerability reports.
