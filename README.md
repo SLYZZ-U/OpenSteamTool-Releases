@@ -36,9 +36,9 @@ Run the installer again. Your personal files (`opensteamtool.toml`, Lua files, s
 3. Optionally delete the `opensteamtool` folder in the Steam directory (logs, Lua config, size cache).
 4. Start Steam again. Steam works normally without these files.
 
-## Downloads and checksums (v1.0.1)
+## Downloads and checksums (v1.0.2)
 
-From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/tag/v1.0.1):
+From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/tag/v1.0.2):
 
 | File | Size (bytes) | SHA-256 |
 |---|---|---|
