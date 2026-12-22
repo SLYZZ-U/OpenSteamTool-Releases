@@ -175,3 +175,9 @@ The binaries are not code-signed. Compare the SHA-256 hashes above before runnin
 - If something breaks, delete the copied DLLs and run the installer again.
 - This software is distributed as ready-to-use binaries only; the source code is not published.
 - See [SECURITY.md](SECURITY.md) for vulnerability reports.
+
+## Know Bugs
+
+- Some game may show wrong size 
+<img width="458" height="252" alt="image" src="https://github.com/user-attachments/assets/2b347025-9c2e-4ea1-b899-2306a8b00caf" />
+
