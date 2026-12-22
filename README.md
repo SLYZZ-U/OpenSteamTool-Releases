@@ -36,9 +36,9 @@ Run the installer again. Your personal files (`opensteamtool.toml`, Lua files, s
 3. Optionally delete the `opensteamtool` folder in the Steam directory (logs, Lua config, size cache).
 4. Start Steam again. Steam works normally without these files.
 
-## Downloads and checksums (v1.0.0)
+## Downloads and checksums (v1.0.1)
 
-From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/tag/v1.0.0):
+From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/tag/v1.0.1):
 
 | File | Size (bytes) | SHA-256 |
 |---|---|---|
@@ -59,7 +59,7 @@ Screenshots are stored in the source repository under `docs/screenshots/` and ar
 Close Steam, delete the three copied DLLs from the Steam folder, start Steam again. Then report the problem.
 
 **A game shows a wrong size.**
-Steam shows the total of the depots that are injected for that game. For packs such as Call of Duty HQ, the main content lives in DLC packs. Make sure the Lua script owns those DLCs. You can also ask for a size refresh from the Hub.
+v1.0.1 adds the real base game size: the Hub computes it (`GET /api/real-size?app=<id>`, cache `opensteamtool/real_sizes.tsv`) and the DLL uses it when the Lua only pins a subset of depots. Call of Duty: Modern Warfare III (3595270) shows 62.5 GiB. You can also ask for a size refresh from the Hub.
 
 **Is my configuration overwritten on update?**
 No. `opensteamtool.toml`, your Lua files and the size cache are kept.
