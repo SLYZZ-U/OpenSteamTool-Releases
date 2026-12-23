@@ -12,7 +12,7 @@
 
 [![Watch the promo video](docs/screenshots/promo-cover.png)](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/download/v1.0.2/OpenSteamTool-Promo.mp4)
 
-▶ **[Watch the 30-second promo](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/download/v1.0.2/OpenSteamTool-Promo.mp4)**
+▶ **[Watch the 32-second promo](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/download/v1.0.2/OpenSteamTool-Promo.mp4)**
 
 </div>
 
@@ -137,7 +137,7 @@ From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/relea
 | `OpenSteamToolHub.exe` | 1487872 | `5041cdab8edea191950fc03474375f7bdab974633468dede5643e6be73021ff3` |
 | `dwmapi.dll` | 141824 | `3bad880296c82467929f8826c6dbade32dcf48b773691ea1311c45dc16c43c4f` |
 | `xinput1_4.dll` | 125952 | `40977c0570f52fb9e8f001dccac7829384ab43300070a222ea989d22c72d0900` |
-| `OpenSteamTool-Promo.mp4` | 7034346 | `5e7fc660217acb7c6ee95eaab9f2d560f661d579eef596b47f1bf10ae9abc4a1` |
+| `OpenSteamTool-Promo.mp4` | 15423471 | `90784380596fa9fe3cd270cd915ddbf67f3adb48021ccdd9282c5bf4e2292aa7` |
 
 Check a file in PowerShell: `Get-FileHash .\OpenSteamTool.dll -Algorithm SHA256`.
 
