@@ -6,13 +6,13 @@
 
 **Steam, unlocked.** A clean Windows tool for Steam: Lua library, real game sizes, cloud saves and a native Hub.
 
-[![Download](https://img.shields.io/badge/Download-v1.0.3-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/latest)
+[![Download](https://img.shields.io/badge/Download-v1.0.4-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/latest)
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4?logo=windows&logoColor=white)](#requirements)
 [![Closed source](https://img.shields.io/badge/Source-Closed-6b7280)](#)
 
-[![Watch the promo video](docs/screenshots/promo-cover.png)](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/download/v1.0.3/OpenSteamTool-Promo.mp4)
+[![Watch the promo video](docs/screenshots/promo-cover.png)](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/download/v1.0.4/OpenSteamTool-Promo.mp4)
 
-▶ **[Watch the 32-second promo](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/download/v1.0.3/OpenSteamTool-Promo.mp4)**
+▶ **[Watch the 32-second promo](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/download/v1.0.4/OpenSteamTool-Promo.mp4)**
 
 </div>
 
@@ -126,18 +126,18 @@ enabled = true
 
 Steam updates are supported automatically. On each launch the tool checks the installed Steam DLLs, downloads the matching offset pack when needed and falls back to its local cache. No manual action is required after a Steam update in most cases.
 
-## Downloads and checksums (v1.0.3)
+## Downloads and checksums (v1.0.4)
 
-From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/tag/v1.0.3):
+From the [Releases page](https://github.com/SLYZZ-U/OpenSteamTool-Releases/releases/tag/v1.0.4):
 
 | File | Size (bytes) | SHA-256 |
 |---|---|---|
-| `OpenSteamTool-Setup.exe` | 1938432 | `14fe5d49d5546add493df321895c87f1fbe56a00e00c3db962e1bf09de8c317c` |
-| `OpenSteamTool.dll` | 2196992 | `5d00ccb8a30f1abe00546e7b9b6e0edd46fc5b3ce33bc6d2e5af3a3723f2d9b5` |
-| `OpenSteamToolHub.exe` | 1487872 | `1215c6b80636685ecca994b066eb38b1e04ccd128bd1b741515cbce400a57783` |
+| `OpenSteamTool-Setup.exe` | 1943552 | `06413123bd1eee79dc0ac6403caac8d1105aac0a6af2fde49a144286c7805769` |
+| `OpenSteamTool.dll` | 2207744 | `40dbf81edf2df50f1c971b1d389da37dba4b3be022dc795837a95e8d0b0ac617` |
+| `OpenSteamToolHub.exe` | 1487872 | `9053cb4146edccc785338e6e8a82066d7d10a2107bb67ac5e176d9dfa8d0ad2a` |
 | `dwmapi.dll` | 141824 | `3bad880296c82467929f8826c6dbade32dcf48b773691ea1311c45dc16c43c4f` |
 | `xinput1_4.dll` | 125952 | `40977c0570f52fb9e8f001dccac7829384ab43300070a222ea989d22c72d0900` |
-| `OpenSteamTool-Promo.mp4` | 17069624 | `b01a36eee196c8fa613a3716f9e4ca12821e26202ef69fb21631fecff0cbb3ce` |
+| `OpenSteamTool-Promo.mp4` | 17069360 | `dc74ca13219e462954146f330f9533d17846a04fff4711f9af2961c0ddf8c99e` |
 
 Check a file in PowerShell: `Get-FileHash .\OpenSteamTool.dll -Algorithm SHA256`.
 
